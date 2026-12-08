@@ -44,10 +44,12 @@ function registrarEntrada(meta: RequestMeta, e: Entrada): Promise<void> {
   return job;
 }
 
-// CORS restrito (SEC-AT-03): só o portal publicado, o ambiente local e os domínios de CORS_ORIGINS (produção).
-// A ponte do WhatsApp fala de servidor para servidor (sem Origin) e não depende disto.
-const ORIGENS = new Set(["https://agenciadirectadm-hue.github.io",
-  ...(Deno.env.get("CORS_ORIGINS") ?? "").split(",").map((s) => s.trim()).filter(Boolean)]);
+// CORS restrito (SEC-AT-03): só o ambiente local e os domínios de CORS_ORIGINS (produção).
+// Desde 07/12/2026 o portal roda só no computador do Rob: o endereço público (GitHub Pages) saiu daqui e o Pages foi
+// desligado. Para voltar a publicar, grave o segredo CORS_ORIGINS=https://agenciadirectadm-hue.github.io e rode o fluxo
+// "Publicar no GitHub Pages" à mão. A ponte do WhatsApp e o Oráculo pelo Claude falam de servidor para servidor (sem
+// Origin) e não dependem disto.
+const ORIGENS = new Set((Deno.env.get("CORS_ORIGINS") ?? "").split(",").map((s) => s.trim()).filter(Boolean));
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d{2,5})?$/;
 function cors(req: Request): Record<string, string> {
   const o = req.headers.get("origin");

@@ -1,10 +1,11 @@
-# Publica o app (Vite + PWA) no GitHub Pages a cada push na main.
+# Publica o app (Vite + PWA) no GitHub Pages, só à mão (Actions › Publicar no GitHub Pages › Run workflow).
+# Desde 07/12/2026 o portal roda só no computador do Rob: o Pages foi desligado e um push na main não publica mais.
+# Para voltar a publicar: ligue o Pages (Settings › Pages › GitHub Actions), grave o segredo CORS_ORIGINS da função api
+# com https://agenciadirectadm-hue.github.io e rode este fluxo.
 # O build usa base relativa e roteamento por hash, então funciona no subcaminho /iara-educa/.
 name: Publicar no GitHub Pages
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
