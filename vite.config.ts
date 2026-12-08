@@ -48,6 +48,7 @@ export default defineConfig({
   ],
   worker: { format: 'es' },
   build: { target: 'es2022', chunkSizeWarningLimit: 1800, sourcemap: false },
-  server: { host: true, port: 5173 },
-  preview: { host: true, port: 4173 },
+  // só este computador (desde 07/12/2026 o portal não fica mais na rede nem no GitHub Pages)
+  server: { host: 'localhost', port: 5173 },
+  preview: { host: 'localhost', port: 4173 },
 });
